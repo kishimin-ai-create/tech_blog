@@ -364,3 +364,5 @@ Codex CLIやSkillの仕様変更後は、公式資料と検証コマンドを再
 - [mutmutの変異体が単体テストの偽スコアを本物のジョブサマリーへ書いた](./244-mutmut-mutant-wrote-fake-scores-to-job-summary.md)
 - [違反を含むPRが緑になるCIの経路を塞ぐ](./245-close-ci-paths-that-let-violating-prs-pass.md)
 - [Strykerの`--mutate`は設定ファイルの除外ごと置き換えるので、変更ファイルを渡す前にテストを除く](./246-stryker-mutate-option-replaces-config-exclusions.md)
+- [直接起動するワークフローのOIDCトークンは`job_workflow_ref`ではなく`workflow_ref`で検証する](./247-validate-workflow-ref-not-job-workflow-ref-for-direct-workflows.md)
+- [「今日の6:00以降に未実行」だけでは、0:00〜6:00のポーリングが毎回解析を起動する](./248-poll-claim-needs-a-lower-bound-before-the-daily-time.md)
