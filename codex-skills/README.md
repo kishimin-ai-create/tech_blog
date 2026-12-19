@@ -366,3 +366,6 @@ Codex CLIやSkillの仕様変更後は、公式資料と検証コマンドを再
 - [Strykerの`--mutate`は設定ファイルの除外ごと置き換えるので、変更ファイルを渡す前にテストを除く](./246-stryker-mutate-option-replaces-config-exclusions.md)
 - [直接起動するワークフローのOIDCトークンは`job_workflow_ref`ではなく`workflow_ref`で検証する](./247-validate-workflow-ref-not-job-workflow-ref-for-direct-workflows.md)
 - [「今日の6:00以降に未実行」だけでは、0:00〜6:00のポーリングが毎回解析を起動する](./248-poll-claim-needs-a-lower-bound-before-the-daily-time.md)
+- [asyncioの時計だけを進めて、30秒の期限と1秒の間隔を待たずにテストする](./249-fast-forward-asyncio-clock-to-test-30s-limit-and-1s-interval.md)
+- [Qiitaの`rendered_body`では、複数行の`$$…$$`が`<br>`で分断される](./250-qiita-rendered-body-multiline-formula-split-by-br.md)
+- [D1で式を使ったJOINは索引を使えず、300記事で93,318行を読んでいた](./251-d1-expression-join-skips-unique-index-and-reads-quadratic-rows.md)
