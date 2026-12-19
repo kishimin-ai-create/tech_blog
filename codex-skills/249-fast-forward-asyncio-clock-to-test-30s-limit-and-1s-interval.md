@@ -53,7 +53,9 @@ async with httpx.AsyncClient(timeout=1.0) as c:
 - 受け入れテスト（`acceptance/test_fetch_articles_medium.py`）の`trickling-for-31-seconds`は、10秒無応答の後に21秒かけて本文が届く応答で、要求の5か所すべてで失敗として扱われて通る。対照の`trickling-for-29-seconds`（10秒＋19秒）は成功する。どちらも手元とPR #16のCIで成功した。
 - 独立した試作で、1秒ごとに本文を送り続ける応答（httpxの`MockTransport`）を`asyncio.timeout(30)`で囲み、時計を進めるループで実行した。ループの時計でちょうど30.0秒で`TimeoutError`になった（httpx 0.29.0、プロジェクトのロックと同じ版で、2026-12-19に実行）。応答の先頭が31秒届かない場合も、同じく30.0秒で切れた。
 
-前の節の実ソケットの実験では、`asyncio.timeout(1.0)`を掛けた場合に`TimeoutError`ではなく`CancelledError`が呼び出し元へ抜けた。この原因は分かっていない。上の2つはどちらも実ソケットを使わないので、実ソケットでの挙動までは確認していない。
+実ソケットでも確認した。PR #16の`PacedClient`をそのまま使い、期限だけ2秒に縮めて、手元のasyncioサーバーへ接続した（httpx 0.29.0、Python 3.13、Windows）。無応答、`Content-Length`つきで0.5秒ごとに届く本文、chunkedで届く本文は、どれも5回ずつ約2.0秒で`TimeoutError`になり、媒体の失敗（`MediaFailedError`）として扱われた。本文の途中でサーバーが切断した場合は`RemoteProtocolError`になり、同じく`MediaFailedError`になった。`CancelledError`が外へ抜けることは一度も無かった。
+
+前の節の実験では、素の`httpx.AsyncClient`を`asyncio.timeout(1.0)`で囲んだときに`CancelledError`が抜けたが、この実装では再現しなかった。
 
 ## 2. 時計を進めるループ
 
@@ -150,7 +152,7 @@ asyncio.new_event_loop()._clock_resolution -> 0.015625
 ## 制約と未確認事項
 
 - PR #16は、この記事の執筆時点（2026-12-19）でマージされていない。本番で動いている機能の記事ではない。
-- 実ソケットで`asyncio.timeout`を掛けた実験は、`CancelledError`が抜けた原因が未解明のままである（前述）。
+- 実ソケットの確認は、手元のローカルサーバー1種類（Windows）に対するもので、実際のQiita・Zennに対しては行っていない。
 - 時計を進める方法は、時計の読み取りが`loop.time()`だけの本番コードに限って成り立つ。サードパーティのコードが`time.monotonic()`を直接呼ぶ場合、そのコードの待ちは進まない。
 - 実時間で待った場合との結果の一致は、全ケースでは確認していない。
 - 他のOS（Linux）の分解能は、ここでは測っていない。
